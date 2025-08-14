@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: discovery
+  config:
+    import: optional:.env.properties
+
+server:
+  port: ${SERVER_PORT:12999}
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOSTNAME:discovery}
+    prefer-ip-address: false
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: "http://${eureka.instance.hostname}:${server.port}/eureka/"
+  server:
+    enable-self-preservation: true
+    wait-time-in-ms-when-sync-empty: 0
